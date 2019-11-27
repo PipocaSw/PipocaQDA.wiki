@@ -260,3 +260,9 @@ Requires: Context; Fragment handle
 Returns: List of Tag handles
 
 Errors: Unauthorised
+
+= Querying =
+
+This is a very important feature that still needs specification. I think that, at first, the query should return source or fragments (depending on if tags are included or not as criteria). It should be possible to choose attributes and their values.
+
+We could leave querying in the content (such as a string in the content of a source that is a plain text) for later.

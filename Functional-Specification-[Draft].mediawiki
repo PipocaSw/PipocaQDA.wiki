@@ -66,3 +66,197 @@ The problem here is that a “fragment” is no longer a subset but could be any
 == Context ==
 
 A context object defines the context in which a given operation is performed. This includes information such as the user requesting the operation and the authorizations or privileges belonging to that user, the location, date and time of the operation.
+
+= The Methods =
+
+== Project methods ==
+
+=== Create ===
+
+Function: Create a new project
+
+Requires: Context; Project Name; Resource Locator; List of Attribute-Values
+
+Returns: Project Handle
+
+Errors: Unauthorised; Project already exists at Resource Locator
+
+=== Open ===
+
+Requires: Context; Resource Locator
+
+Returns: Project handle
+
+Errors: Unauthorised; No project at Resource Locator
+
+=== Update ===
+
+Function: Update a project, replacing ALL attributes
+
+Requires: Context; Source handle; Resource Locator; Name; List of Attribute-Values
+
+Error: Unauthorised; Project at Resource Locator already exists
+
+=== Close ===
+
+Requires: Context; Project handle
+
+== Source methods ==
+
+=== Create ===
+
+Function: Add a new source to project
+
+Requires: Context; Project handle; Name; Resource handle; Type descriptor; List of Attribute-Values
+
+Returns: Source handle
+
+Errors: Unauthorised; Name not unique; Invalid Type descriptor
+
+=== Open ===
+
+Function: Open an existing source
+
+Requires: Context; Project handle; Name
+
+Returns: Source handle
+
+Errors: Unauthorised; Source not found
+
+=== Update ===
+
+Function: Update an existing source; replacing ALL attributes
+
+Requires: Context; Source handle; Name; List of Attribute-Values
+
+Error: Unauthorised; Name not unique
+
+=== Revise ===
+
+Function: Create a new revision of an existing source
+
+Requires: Context; Source handle; Content OR File handle; Type descriptor; List of Attribute-Values
+
+Returns: New source handle
+
+Errors: Unauthorised; Type descriptor not recognized
+
+==== Note ====
+
+I'm unclear at this stage how revisions should be handled. Perhaps Revision should be a child object of Source. At the same time, we don't want to complicate things unnecessarily for the most common case where a source has a single revision.
+
+=== Delete ===
+
+Function: Remove an existing source
+
+Requires: Context; Source handle; Cascade (Boolean) – remove all references to source
+
+Errors: Unauthorised; Source has references and Cascade is false.
+
+=== Retrieve ===
+
+Function: Retrieve all Sources that satisfy a set of criteria
+
+Requires: Context; Criteria
+
+Returns: List of Source handles
+
+Errors: Unauthorised
+
+==== Note ====
+
+Unclear how the criteria should be specified. They should at a minimum include attributes, Source name date, time, owner, type descriptor and authorization information.
+
+== Tag Methods ==
+
+=== Create ===
+
+Requires: Context; Project handle; Name; Optional parent Tag name or handle; List of Attribute-sourceValues
+
+Returns: Tag handle
+
+Errors: Unauthorised; Name not unique; Parent tag not found
+
+=== Open ===
+
+Function: Open an existing tag
+
+Requires: Context; Project handle; Name
+
+Returns: Tag handle
+
+Errors: Unauthorised; Tag not found
+
+=== Update ===
+
+Function: Update an existing tag; replacing ALL attributes
+
+Requires: Context; Tag handle; Name; List of Attribute-Values
+
+Errors: Unauthorised; Name not unique
+
+=== Delete ===
+
+Function: Remove an existing tag
+
+Requires: Context; Tag handle; Cascade (Boolean) – remove all references to tag including child tags
+
+Errors: Unauthorised; Tag has references and Cascade is false.
+
+=== Retrieve ===
+
+Function: Retrieve all Fragments within a collection of Sources and/or Fragments that are associated with a Tag.
+
+Requires: Context; Tag handle; List of Source handles; List of Fragment handles
+
+Returns: List of Fragment handles
+
+Errors: Unauthorised
+
+== Fragments ==
+
+=== Create ===
+
+Function: Create a fragment from a source reference and a fragment specification.
+
+Requires: Context; Source handle; Fragment specification
+
+Return: Fragment handle
+
+Errors: Unauthorised; Source not found; Invalid Fragment specification
+
+=== Content ===
+
+Function: Return the content of a given fragment
+
+Requires: Context; Source handle; typeFragment specification
+
+Return: Content
+
+Errors: Unauthorised; Source not found; Fragment specification invalid
+
+=== Tag ===
+
+Function: Associate a tag with a fragment
+
+Requires: Context; Tag handle; Fragment handle
+
+Errors: Unauthorised
+
+=== Untag ===
+
+Function: Remove the association of a tag with a fragment
+
+Requires: Context; Tag handle; Fragment handle
+
+Errors: Unauthorised
+
+=== Retrieve ===
+
+Function: Retrieve all Tags associated with a given Fragment.
+
+Requires: Context; Fragment handle
+
+Returns: List of Tag handles
+
+Errors: Unauthorised
